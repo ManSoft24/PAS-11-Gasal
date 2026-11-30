@@ -1,34 +1,33 @@
 import 'package:flutter/material.dart';
 
 import 'row_harga.dart';
-import 'format_rupiah.dart';
+import 'item_pesanan.dart';
+
+import 'package:hilmanelfarabi_13/models/cart_model.dart';
 
 class CardPesanan extends StatelessWidget {
-  final String nama;
-  final String imageUrl;
-  final int jumlah;
-  final double hargaSatuan;
-  final double hargaAsli;
+  final List<CartItem> items;
   final double subtotal;
   final double pajak;
-  final double promosi;
-  final String namaPromo;
+  final double diskon;
+  final String labelDiskon;
 
   const CardPesanan({
     super.key,
-    required this.nama,
-    required this.imageUrl,
-    required this.jumlah,
-    required this.hargaSatuan,
+    required this.items,
     required this.subtotal,
     required this.pajak,
-    this.hargaAsli = 0,
-    this.promosi = 0,
-    this.namaPromo = '',
+    required this.diskon,
+    required this.labelDiskon,
   });
 
   @override
   Widget build(BuildContext context) {
+    int totalBarang = 0;
+    for (int i = 0; i < items.length; i++) {
+      totalBarang = totalBarang + items[i].jumlah;
+    }
+
     return Card(
       elevation: 5,
       color: Colors.white,
@@ -43,84 +42,36 @@ class CardPesanan extends StatelessWidget {
             ),
             SizedBox(height: 5),
             Text(
-              'Jumlah pemesanan: ' + jumlah.toString()+'x',
+              'Jumlah pemesanan: ' + totalBarang.toString(),
               style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
             SizedBox(height: 14),
 
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    color: Colors.grey.shade100,
-                    image: imageUrl == ''
-                        ? null
-                        : DecorationImage(
-                            image: NetworkImage(imageUrl),
-                            fit: BoxFit.cover,
-                          ),
-                  ),
-                ),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(nama, style: TextStyle(fontSize: 13)),
-                      SizedBox(height: 6),
-                      Text(
-                        'x' + jumlah.toString(),
-                        style: TextStyle(fontSize: 11, color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      rupiah(hargaSatuan),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (hargaAsli > 0) ...[
-                      SizedBox(height: 4),
-                      Text(
-                        rupiah(hargaAsli),
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Colors.grey,
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final item = items[index];
+                return ItemPesanan(
+                  nama: item.nama,
+                  imageUrl: item.imageUrl,
+                  jumlah: item.jumlah,
+                  hargaSatuan: item.harga,
+                );
+              },
             ),
-            SizedBox(height: 16),
 
+            SizedBox(height: 4),
             RowHarga(label: 'Harga pesanan', harga: subtotal),
             RowHarga(label: 'Pajak (5%)', harga: pajak),
-            if (promosi > 0)
-              RowHarga(
-                label: 'Promosi',
-                harga: -promosi,
-                hijau: true,
-                detail: namaPromo,
-              ),
+            if (diskon > 0)
+              RowHarga(label: labelDiskon, harga: -diskon, hijau: true),
             Divider(height: 1),
             SizedBox(height: 12),
             RowHarga(
               label: 'Harga total',
-              harga: subtotal + pajak - promosi,
+              harga: subtotal + pajak - diskon,
               tebal: true,
             ),
           ],

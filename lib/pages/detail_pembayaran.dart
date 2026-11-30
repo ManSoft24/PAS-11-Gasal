@@ -3,7 +3,9 @@ import 'package:get/get.dart';
 import 'package:hilmanelfarabi_13/components/login_page/custom_textfield.dart';
 import 'package:hilmanelfarabi_13/components/login_page/home/button_beli.dart';
 import 'package:hilmanelfarabi_13/components/login_page/home/card_detail.dart';
+import 'package:hilmanelfarabi_13/controllers/cart_ctr.dart';
 import 'package:hilmanelfarabi_13/controllers/detail_ctr.dart';
+import 'package:hilmanelfarabi_13/models/cart_model.dart';
 import 'package:hilmanelfarabi_13/routes.dart';
 
 class DetailMakananPage extends StatelessWidget {
@@ -24,10 +26,10 @@ class DetailMakananPage extends StatelessWidget {
         child: Container(
           height: MediaQuery.of(context).size.height,
           margin: EdgeInsets.all(5),
-        
+
           child: Card(
             elevation: 5,
-        
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -42,7 +44,7 @@ class DetailMakananPage extends StatelessWidget {
                     ),
                   ),
                 ),
-        
+
                 Padding(
                   padding: EdgeInsets.all(10),
                   child: Column(
@@ -72,7 +74,7 @@ class DetailMakananPage extends StatelessWidget {
                         ],
                       ),
                       SizedBox(height: 10),
-        
+
                       Container(
                         child: TextField(
                           controller: txtJumlah,
@@ -94,24 +96,26 @@ class DetailMakananPage extends StatelessWidget {
                         child: ButtonBeli(
                           label: "Beli",
                           onPressedButton: () {
-                            final int jumlah = int.tryParse(txtJumlah.text) ?? 0;
+                            final int jumlah =
+                                int.tryParse(txtJumlah.text) ?? 0;
                             if (jumlah >= 1) {
+                              Get.put(CartCtr()).tambahItem(
+                                CartItem(
+                                  nama: controller.namaMakanan,
+                                  harga: controller.hargaMakanan,
+                                  imageUrl: controller.imageUrl,
+                                  jumlah: jumlah,
+                                ),
+                              );
                               Get.snackbar(
                                 "Selamat",
-                                controller.namaMakanan + " Berhasil Di Beli!",
+                                controller.namaMakanan + " masuk keranjang",
                               );
-                              Get.toNamed(
-                                Routes.bayar,
-                                arguments: {
-                                  'nama' : controller.namaMakanan,
-                                  'harga': controller.hargaMakanan,
-                                  'jumlah': jumlah
-                                }
-                              );
-                            }
-                            else {
+                              Get.toNamed(Routes.cart_pages);
+                            } else {
                               Get.snackbar(
-                                "Gagal"," Masukkan Jumlah pembelian!",
+                                "Gagal",
+                                " Masukkan Jumlah pembelian!",
                               );
                             }
                           },
