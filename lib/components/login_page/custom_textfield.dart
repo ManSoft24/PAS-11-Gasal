@@ -18,6 +18,7 @@ class CustomTextfield extends StatelessWidget {
       controller: txtController,
       style: const TextStyle(color: Colors.white),
       obscureText: obscureText,
+      
       decoration: InputDecoration(
         filled: true,
         hint: Text(myHint),

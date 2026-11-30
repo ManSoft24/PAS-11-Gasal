@@ -27,7 +27,8 @@ class Home extends StatelessWidget {
                     arguments: {
                       'nama' : makanan.namaMakanan,
                       'harga': makanan.hargaMakanan,
-                      'image': makanan.imageUrl
+                      'image': makanan.imageUrl,
+                      'jumlah': 1
                     },
                   );
                 },
@@ -37,7 +38,7 @@ class Home extends StatelessWidget {
                     width: 300,
                     child: ListTile(
                       title: Text(makanan.namaMakanan),
-                      subtitle: Text('Rp. ' + makanan.hargaMakanan),
+                      subtitle: Text('Rp. ' + makanan.hargaMakanan.toString()),
                       leading: Container(
                         width: 50,
                         height: 50,

@@ -1,6 +1,6 @@
 class MakananModel {
   String namaMakanan;
-  String hargaMakanan;
+  double hargaMakanan;
   String imageUrl;
   String deskripsiMakanan;
   double ratingMakanan;

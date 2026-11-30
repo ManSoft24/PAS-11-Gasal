@@ -2,10 +2,10 @@ import 'package:get/get.dart';
 
 class DetailMakananController extends GetxController {
   late String namaMakanan;
-  late String hargaMakanan;
+  late double hargaMakanan;
   late String deskripsiMakanan;
-  late double ratingMakanan;
   late String imageUrl;
+  late int jumlah;
 
   @override
   void onInit() {
@@ -15,6 +15,8 @@ class DetailMakananController extends GetxController {
     namaMakanan = arguments['nama'];
     hargaMakanan = arguments['harga'];
     imageUrl = arguments['image'];
+    jumlah = (arguments['jumlah'] as num?)?.toInt() ?? 0;
   }
-}
 
+  
+}

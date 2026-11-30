@@ -24,7 +24,7 @@ class MainMenuPages extends StatelessWidget {
                 BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
                 BottomNavigationBarItem(
                   icon: Icon(Icons.history),
-                  label: "History",
+                  label: "Feat",
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(Icons.person),
