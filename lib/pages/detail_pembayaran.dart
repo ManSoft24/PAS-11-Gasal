@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hilmanelfarabi_13/components/login_page/custom_textfield.dart';
 import 'package:hilmanelfarabi_13/components/login_page/home/button_beli.dart';
@@ -75,6 +76,10 @@ class DetailMakananPage extends StatelessWidget {
         
                       Container(
                         child: TextField(
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          keyboardType: TextInputType.number,
                           controller: txtJumlah,
                           style: const TextStyle(color: Colors.white),
                           decoration: InputDecoration(

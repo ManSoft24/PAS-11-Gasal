@@ -11,24 +11,24 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        height: 200,
+        height: double.infinity,
         margin: EdgeInsets.all(5),
         child: ListView.builder(
-          scrollDirection: Axis.horizontal,
+          scrollDirection: Axis.vertical,
           itemCount: controller.ListMakanan.length,
           itemBuilder: (context, index) {
             final makanan = controller.ListMakanan[index];
             return Container(
-              height: 50,
+              height: 100,
               child: InkWell(
                 onTap: () {
                   Get.toNamed(
                     Routes.detail_pembayaran,
                     arguments: {
-                      'nama' : makanan.namaMakanan,
+                      'nama': makanan.namaMakanan,
                       'harga': makanan.hargaMakanan,
                       'image': makanan.imageUrl,
-                      'jumlah': 1
+                      'jumlah': 1,
                     },
                   );
                 },
