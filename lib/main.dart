@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: "PAS Mobile",
-      initialRoute: Routes.main_menu,
+      initialRoute: Routes.login_pages,
       getPages: Routes.pages,
     );
   }

@@ -40,26 +40,4 @@ class HomeCtr extends GetxController {
       ratingMakanan: 5,
     ),
   ].obs;
-
-  RxList<int> jumlahList = <int>[].obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-    for (int i = 0; i < ListMakanan.length; i++) {
-      jumlahList.add(1);
-    }
-  }
-
-  void tambahJumlah(int index) {
-    jumlahList[index] = jumlahList[index] + 1;
-    jumlahList.refresh();
-  }
-
-  void kurangJumlah(int index) {
-    if (jumlahList[index] > 1) {
-      jumlahList[index] = jumlahList[index] - 1;
-      jumlahList.refresh();
-    }
-  }
 }

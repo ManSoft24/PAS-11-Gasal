@@ -19,8 +19,10 @@ class DetailMakananPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Color.fromARGB(255, 252, 240, 218),
       appBar: AppBar(
-        title: Text("Detail Makanan"),
-        backgroundColor: Color.fromARGB(255, 242, 196, 106),
+        title: Text("Detail Pembayaran"),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        foregroundColor: Color(0xFF1F2937),
       ),
       body: SingleChildScrollView(
         child: Container(

@@ -10,7 +10,6 @@ class MainMenuPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Main Menu')),
       body: Obx(
           () => Scaffold(
             body: IndexedStack(

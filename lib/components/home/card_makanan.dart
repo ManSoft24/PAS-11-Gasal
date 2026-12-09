@@ -4,38 +4,35 @@ import 'package:hilmanelfarabi_13/components/bayar/format_rupiah.dart';
 
 class CardMakanan extends StatelessWidget {
   final MakananModel makanan;
-  final int jumlah;
   final VoidCallback onTap;
-  final VoidCallback onTambahQty;
-  final VoidCallback onKurang;
-  final VoidCallback onMasukKeranjang;
+  final VoidCallback onAdd;
 
   const CardMakanan({
     super.key,
     required this.makanan,
-    required this.jumlah,
     required this.onTap,
-    required this.onTambahQty,
-    required this.onKurang,
-    required this.onMasukKeranjang,
+    required this.onAdd,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 5,
+      elevation: 0,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: EdgeInsets.all(10),
+          padding: EdgeInsets.all(12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 70,
-                height: 70,
+                width: 80,
+                height: 80,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(14),
                   color: Colors.grey.shade100,
                   image: makanan.imageUrl == ''
                       ? null
@@ -45,7 +42,7 @@ class CardMakanan extends StatelessWidget {
                         ),
                 ),
               ),
-              SizedBox(width: 10),
+              SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,55 +51,44 @@ class CardMakanan extends StatelessWidget {
                       makanan.namaMakanan,
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF1F2937),
                       ),
                     ),
-                    SizedBox(height: 4),
+                    SizedBox(height: 6),
+                    Text(
+                      makanan.deskripsiMakanan,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                    SizedBox(height: 10),
                     Text(
                       rupiah(makanan.hargaMakanan),
                       style: TextStyle(
                         fontSize: 14,
-                        color: Colors.green,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF1F2937),
                       ),
                     ),
-                    SizedBox(height: 8),
-                    Row(
-                      children: [
-                        OutlinedButton(onPressed: onKurang, child: Text('-')),
-                        Container(
-                          width: 40,
-                          alignment: Alignment.center,
-                          child: Text(
-                            jumlah.toString(),
-                            style: TextStyle(fontSize: 15),
-                          ),
-                        ),
-                        OutlinedButton(
-                          onPressed: onTambahQty,
-                          child: Text('+'),
-                        ),
-                        SizedBox(width: 8),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: onMasukKeranjang,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Color.fromARGB(
-                                255,
-                                242,
-                                196,
-                                106,
-                              ),
-                            ),
-                            child: Text(
-                              'Tambah',
-                              style: TextStyle(color: Colors.white),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
                   ],
+                ),
+              ),
+              SizedBox(width: 10),
+              Align(
+                alignment: Alignment.centerRight,
+                child: InkWell(
+                  onTap: onAdd,
+                  borderRadius: BorderRadius.circular(20),
+                  child: Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.grey.shade300),
+                    ),
+                    child: Icon(Icons.add, size: 18, color: Color(0xFF1F2937)),
+                  ),
                 ),
               ),
             ],
