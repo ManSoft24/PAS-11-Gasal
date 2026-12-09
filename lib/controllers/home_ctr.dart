@@ -2,7 +2,6 @@ import "package:get/get.dart";
 import "package:hilmanelfarabi_13/models/makanan_model.dart";
 
 class HomeCtr extends GetxController {
-  
   RxList<MakananModel> ListMakanan = [
     MakananModel(
       namaMakanan: "Nasi Goreng Spesial",
@@ -41,6 +40,4 @@ class HomeCtr extends GetxController {
       ratingMakanan: 5,
     ),
   ].obs;
-
-
 }
